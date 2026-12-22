@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Dependências
-        run: sudo apt-get update && sudo apt-get install -y appstream desktop-file-utils debhelper devscripts lintian
+        run: sudo apt-get update && sudo apt-get install -y build-essential appstream desktop-file-utils debhelper devscripts lintian
       - name: Testes
         run: make test
       - name: Validar ficha da loja e atalhos

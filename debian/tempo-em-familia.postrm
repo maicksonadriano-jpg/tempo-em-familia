@@ -2,10 +2,14 @@
 set -e
 
 if [ -d /run/systemd/system ]; then
-    systemctl daemon-reload >/dev/null 2>&1 || true
+    systemctl --system daemon-reload >/dev/null || true
 fi
 
 if [ "$1" = "purge" ]; then
+    if [ -x /usr/bin/deb-systemd-helper ]; then
+        deb-systemd-helper purge tempo-em-familia.service >/dev/null || true
+        deb-systemd-helper unmask tempo-em-familia.service >/dev/null || true
+    fi
     rm -rf /etc/tempo-em-familia /var/lib/tempo-em-familia /run/tempo-em-familia
     groupdel tempofamilia-criancas >/dev/null 2>&1 || true
     groupdel tempofamilia-admin >/dev/null 2>&1 || true

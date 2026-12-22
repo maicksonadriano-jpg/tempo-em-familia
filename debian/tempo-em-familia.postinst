@@ -29,7 +29,7 @@ if [ "$1" = "configure" ]; then
     fi
 
     # Cria a configuração (supervisão automática de contas novas ligada na 1ª instalação)
-    /usr/sbin/tempo-em-familia-daemon --init-config
+    tempo-em-familia-daemon --init-config
     chown root:"$ADMIN_GROUP" /etc/$PKG/config.json
     chmod 0660 /etc/$PKG/config.json
     if [ -e /var/lib/$PKG/usage.db ]; then
@@ -40,10 +40,10 @@ if [ "$1" = "configure" ]; then
     # Regra de login (afeta só membros de tempofamilia-criancas)
     pam-auth-update --package
 
+    deb-systemd-helper enable $PKG.service >/dev/null || true
     if [ -d /run/systemd/system ]; then
-        systemctl daemon-reload >/dev/null || true
-        systemctl enable $PKG.service >/dev/null 2>&1 || true
-        systemctl restart $PKG.service || true
+        systemctl --system daemon-reload >/dev/null || true
+        deb-systemd-invoke restart $PKG.service >/dev/null || true
     fi
 fi
 

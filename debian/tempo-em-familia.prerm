@@ -5,8 +5,7 @@ if [ "$1" = "remove" ] || [ "$1" = "deconfigure" ]; then
     # tira a regra de login antes de remover o verificador
     pam-auth-update --package --remove tempo-em-familia
     if [ -d /run/systemd/system ]; then
-        systemctl stop tempo-em-familia.service >/dev/null 2>&1 || true
-        systemctl disable tempo-em-familia.service >/dev/null 2>&1 || true
+        deb-systemd-invoke stop tempo-em-familia.service >/dev/null || true
     fi
 fi
 

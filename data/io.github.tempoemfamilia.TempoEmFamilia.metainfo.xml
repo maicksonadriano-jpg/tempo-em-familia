@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.tempoemfamilia.TempoEmFamilia</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Tempo em Família</name>
+  <name xml:lang="en">Family Time</name>
+  <summary>Controle dos pais: horários, limites de tempo e relatórios de uso</summary>
+  <summary xml:lang="en">Parental controls: schedules, time limits and usage reports</summary>
+
+  <description>
+    <p>
+      O Tempo em Família ajuda pais e responsáveis a acompanhar e limitar o uso do computador
+      pelas crianças, cada uma com a sua própria conta.
+    </p>
+    <ul>
+      <li>Defina os dias e horários em que cada criança pode usar o computador</li>
+      <li>Limite o tempo de tela diário, com valores diferentes para cada dia da semana</li>
+      <li>Bloqueie aplicativos ou limite o tempo de uso de cada um</li>
+      <li>Avisos antes do fim do tempo e opção de conceder tempo extra no dia</li>
+      <li>Painel com tempo de uso por hora, por dia, por semana, por mês e por aplicativo</li>
+      <li>Contas novas criadas no computador podem ser supervisionadas automaticamente</li>
+    </ul>
+    <p xml:lang="en">
+      Family Time helps parents monitor and limit how children use the computer, each one with
+      their own account.
+    </p>
+    <ul xml:lang="en">
+      <li>Set the days and hours each child may use the computer</li>
+      <li>Limit daily screen time, with different values for each weekday</li>
+      <li>Block applications or limit how long each one can be used</li>
+      <li>Warnings before time runs out and extra time for the day</li>
+      <li>Dashboard with usage per hour, day, week, month and application</li>
+      <li>New accounts created on the computer can be supervised automatically</li>
+    </ul>
+  </description>
+
+  <developer id="io.github.maicksonadriano-jpg">
+    <name>Maickson Adriano</name>
+  </developer>
+  <url type="homepage">https://github.com/maicksonadriano-jpg/tempo-em-familia</url>
+  <url type="bugtracker">https://github.com/maicksonadriano-jpg/tempo-em-familia/issues</url>
+  <url type="vcs-browser">https://github.com/maicksonadriano-jpg/tempo-em-familia</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Painel de uso do mês (dados de demonstração)</caption>
+      <image>https://raw.githubusercontent.com/maicksonadriano-jpg/tempo-em-familia/main/docs/screenshots/painel-mes.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Horários permitidos e limites diários</caption>
+      <image>https://raw.githubusercontent.com/maicksonadriano-jpg/tempo-em-familia/main/docs/screenshots/horarios.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Regras por aplicativo</caption>
+      <image>https://raw.githubusercontent.com/maicksonadriano-jpg/tempo-em-familia/main/docs/screenshots/aplicativos.png</image>
+    </screenshot>
+  </screenshots>
+
+  <launchable type="desktop-id">io.github.tempoemfamilia.TempoEmFamilia.desktop</launchable>
+  <icon type="stock">tempo-em-familia</icon>
+
+  <categories>
+    <category>Settings</category>
+    <category>System</category>
+    <category>Security</category>
+  </categories>
+  <keywords>
+    <keyword>controle dos pais</keyword>
+    <keyword>tempo de tela</keyword>
+    <keyword>parental control</keyword>
+    <keyword>screen time</keyword>
+  </keywords>
+
+  <provides>
+    <binary>tempo-em-familia</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="1.0.0" date="2026-12-22">
+      <description>
+        <p>Primeira versão.</p>
+      </description>
+    </release>
+  </releases>
+</component>

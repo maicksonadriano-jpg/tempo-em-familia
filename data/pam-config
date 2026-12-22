@@ -1,0 +1,7 @@
+Name: Tempo em Familia - horarios de acesso das contas supervisionadas
+Default: yes
+Priority: 0
+Account-Type: Additional
+Account:
+	[success=1 default=ignore]	pam_succeed_if.so quiet user notingroup tempofamilia-criancas
+	requisite	pam_exec.so quiet stdout /usr/libexec/tempo-em-familia/pam-check

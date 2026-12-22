@@ -1,0 +1,9 @@
+#!/usr/bin/python3
+import os, sys
+_here = os.path.dirname(os.path.realpath(__file__))
+for _p in ("/usr/share/tempo-em-familia", os.path.dirname(_here)):
+    if os.path.isdir(os.path.join(_p, "tempofamilia")):
+        sys.path.insert(0, _p)
+        break
+from tempofamilia.pamcheck import main
+sys.exit(main())

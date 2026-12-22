@@ -1,0 +1,23 @@
+name: Testes
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependências
+        run: sudo apt-get update && sudo apt-get install -y appstream desktop-file-utils debhelper devscripts lintian
+      - name: Testes
+        run: make test
+      - name: Validar ficha da loja e atalhos
+        run: make validate
+      - name: Pacote .deb (dpkg-deb)
+        run: make deb
+      - name: Pacote .deb (debhelper, igual ao PPA)
+        run: |
+          dpkg-buildpackage -us -uc -b
+          lintian --fail-on error ../tempo-em-familia_*_all.deb

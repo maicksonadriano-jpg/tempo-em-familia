@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Meu tempo de uso
+Name[en]=My screen time
+Comment=Mostra quanto tempo de computador ainda resta hoje
+Exec=tempo-em-familia-status --notify
+Icon=tempo-em-familia
+Terminal=false
+Categories=Utility;

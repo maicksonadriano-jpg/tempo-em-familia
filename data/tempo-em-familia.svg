@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#338ced"/>
+      <stop offset="1" stop-color="#1b64be"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#bg)"/>
+  <!-- relógio -->
+  <circle cx="60" cy="62" r="36" fill="#ffffff"/>
+  <circle cx="60" cy="62" r="36" fill="none" stroke="#0e3d7e" stroke-opacity="0.15" stroke-width="2"/>
+  <g stroke="#9dc8f7" stroke-width="4" stroke-linecap="round">
+    <line x1="60" y1="32" x2="60" y2="37"/>
+    <line x1="90" y1="62" x2="85" y2="62"/>
+    <line x1="60" y1="92" x2="60" y2="87"/>
+    <line x1="30" y1="62" x2="35" y2="62"/>
+  </g>
+  <g stroke="#0e3d7e" stroke-linecap="round">
+    <line x1="60" y1="62" x2="60" y2="42" stroke-width="6"/>
+    <line x1="60" y1="62" x2="74" y2="70" stroke-width="6"/>
+  </g>
+  <circle cx="60" cy="62" r="5" fill="#0e3d7e"/>
+  <!-- coração (família) -->
+  <path d="M96 112 C 80 101 74 94 74 86 C 74 80 78 76 84 76 C 89 76 93 79 96 83 C 99 79 103 76 108 76 C 114 76 118 80 118 86 C 118 94 112 101 96 112 Z"
+        fill="#f47230" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+</svg>

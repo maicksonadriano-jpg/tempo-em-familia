@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Tempo em Família
+Name[en]=Family Time
+GenericName=Controle dos pais
+GenericName[en]=Parental controls
+Comment=Horários, limites de tempo, aplicativos e relatórios de uso das crianças
+Comment[en]=Schedules, time limits, app blocking and usage reports for children
+Exec=tempo-em-familia
+Icon=tempo-em-familia
+Terminal=false
+Categories=Settings;Security;GTK;
+Keywords=parental;family;controle;pais;tempo;limite;criança;crianca;filhos;screen time;
+StartupNotify=true

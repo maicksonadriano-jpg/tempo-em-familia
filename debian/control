@@ -1,0 +1,36 @@
+Source: tempo-em-familia
+Section: admin
+Priority: optional
+Maintainer: Maickson Adriano <359953171+maicksonadriano-jpg@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), python3
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/maicksonadriano-jpg/tempo-em-familia
+Vcs-Browser: https://github.com/maicksonadriano-jpg/tempo-em-familia
+Vcs-Git: https://github.com/maicksonadriano-jpg/tempo-em-familia.git
+
+Package: tempo-em-familia
+Architecture: all
+Depends: ${misc:Depends},
+ python3 (>= 3.10),
+ python3-gi,
+ gir1.2-gtk-3.0,
+ libpam-runtime,
+ libpam-modules,
+ systemd,
+ passwd,
+ login,
+ util-linux,
+ x11-utils,
+ libnotify-bin,
+ libxss1,
+ pkexec | policykit-1
+Description: controle dos pais: horários, limites de tempo e relatórios de uso
+ Tempo em Família ajuda pais e responsáveis a acompanhar e limitar o uso do
+ computador pelas crianças, cada uma com a sua própria conta:
+  * dias e horários permitidos, com login negado fora do horário;
+  * limite diário de tempo de tela por dia da semana;
+  * bloqueio de aplicativos e limite de tempo por aplicativo;
+  * avisos antes do fim do tempo e tempo extra no dia;
+  * painel com uso por hora, dia, semana, mês e aplicativo;
+  * supervisão automática de contas novas.

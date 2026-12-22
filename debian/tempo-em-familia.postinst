@@ -1,0 +1,52 @@
+#!/bin/sh
+set -e
+
+PKG=tempo-em-familia
+ADMIN_GROUP=tempofamilia-admin
+KIDS_GROUP=tempofamilia-criancas
+
+if [ "$1" = "configure" ]; then
+    groupadd -f -r "$ADMIN_GROUP"
+    groupadd -f -r "$KIDS_GROUP"
+
+    # Quem já administra o computador (grupo sudo) pode administrar o Tempo em Família.
+    for u in $(getent group sudo | cut -d: -f4 | tr ',' ' '); do
+        id "$u" >/dev/null 2>&1 && usermod -aG "$ADMIN_GROUP" "$u" || true
+    done
+
+    install -d -m 2770 -o root -g "$ADMIN_GROUP" /etc/$PKG
+    install -d -m 0750 -o root -g "$ADMIN_GROUP" /var/lib/$PKG
+
+    # Migração da versão de testes (mint-family), se existir
+    if [ ! -e /etc/$PKG/config.json ] && [ -e /etc/mint-family/config.json ]; then
+        cp /etc/mint-family/config.json /etc/$PKG/config.json
+        if [ -e /var/lib/mint-family/usage.db ] && [ ! -e /var/lib/$PKG/usage.db ]; then
+            cp /var/lib/mint-family/usage.db /var/lib/$PKG/usage.db
+        fi
+        for u in $(getent group mintfamily-kids | cut -d: -f4 | tr ',' ' '); do
+            usermod -aG "$KIDS_GROUP" "$u" || true
+        done
+    fi
+
+    # Cria a configuração (supervisão automática de contas novas ligada na 1ª instalação)
+    /usr/sbin/tempo-em-familia-daemon --init-config
+    chown root:"$ADMIN_GROUP" /etc/$PKG/config.json
+    chmod 0660 /etc/$PKG/config.json
+    if [ -e /var/lib/$PKG/usage.db ]; then
+        chown root:"$ADMIN_GROUP" /var/lib/$PKG/usage.db
+        chmod 0640 /var/lib/$PKG/usage.db
+    fi
+
+    # Regra de login (afeta só membros de tempofamilia-criancas)
+    pam-auth-update --package
+
+    if [ -d /run/systemd/system ]; then
+        systemctl daemon-reload >/dev/null || true
+        systemctl enable $PKG.service >/dev/null 2>&1 || true
+        systemctl restart $PKG.service || true
+    fi
+fi
+
+#DEBHELPER#
+
+exit 0

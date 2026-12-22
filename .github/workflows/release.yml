@@ -1,0 +1,26 @@
+name: Publicar versão
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testes
+        run: make test
+      - name: Gerar .deb
+        run: make deb
+      - name: Criar release com o .deb
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.deb
+          generate_release_notes: true
+          body: |
+            **Instalação no Linux Mint / Ubuntu:** baixe o arquivo `.deb` abaixo e dê dois
+            cliques nele (ou rode `sudo apt install ./tempo-em-familia_*_all.deb`).

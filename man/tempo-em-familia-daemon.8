@@ -1,0 +1,30 @@
+.TH TEMPO-EM-FAMILIA-DAEMON 8 "dezembro de 2026" "Tempo em Família 1.0.0" "Administração do sistema"
+.SH NOME
+tempo-em-familia-daemon \- serviço que mede o uso e aplica as regras do controle dos pais
+.SH SINOPSE
+.B tempo-em-familia-daemon
+.br
+.B tempo-em-familia-daemon \-\-init-config
+.RB [ \-\-auto-new-users | \-\-no-auto-new-users ]
+.br
+.B tempo-em-familia-daemon \-\-supervise
+.I USUÁRIO
+.SH DESCRIÇÃO
+Sem opções, roda como serviço do systemd
+.RB ( tempo-em-familia.service ).
+A cada poucos segundos mede o tempo de tela e de cada aplicativo das contas supervisionadas,
+envia avisos, encerra a sessão fora do horário ou sem tempo restante e fecha aplicativos
+bloqueados.
+.SH OPÇÕES
+.TP
+.B \-\-init-config
+Cria a configuração, se não existir, e marca as contas atuais como já vistas.
+.TP
+.B \-\-auto-new-users ", " \-\-no-auto-new-users
+Liga ou desliga a supervisão automática de contas criadas depois.
+.TP
+.BI \-\-supervise " USUÁRIO"
+Passa a supervisionar a conta com as regras padrão. A conta não pode ser administradora.
+.SH VEJA TAMBÉM
+.BR tempo-em-familia (1),
+.BR pam_exec (8)

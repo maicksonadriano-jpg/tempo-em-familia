@@ -27,6 +27,11 @@ install:
 	install -Dm644 data/$(PKG)-status.desktop      $(DATADIR)/applications/$(PKG)-status.desktop
 	install -Dm644 data/$(APPID).metainfo.xml      $(DATADIR)/metainfo/$(APPID).metainfo.xml
 	install -Dm644 data/$(PKG).svg                 $(DATADIR)/icons/hicolor/scalable/apps/$(PKG).svg
+	install -d $(DATADIR)/man/man1 $(DATADIR)/man/man8
+	gzip -9n -c man/tempo-em-familia.1          > $(DATADIR)/man/man1/tempo-em-familia.1.gz
+	gzip -9n -c man/tempo-em-familia-status.1   > $(DATADIR)/man/man1/tempo-em-familia-status.1.gz
+	gzip -9n -c man/tempo-em-familia-daemon.8   > $(DATADIR)/man/man8/tempo-em-familia-daemon.8.gz
+	chmod 644 $(DATADIR)/man/man1/*.gz $(DATADIR)/man/man8/*.gz
 
 test:
 	python3 -m unittest discover -s tests -v

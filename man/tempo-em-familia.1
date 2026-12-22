@@ -1,0 +1,30 @@
+.TH TEMPO-EM-FAMILIA 1 "dezembro de 2026" "Tempo em Família 1.0.0" "Comandos do usuário"
+.SH NOME
+tempo-em-familia \- painel do controle dos pais
+.SH SINOPSE
+.B tempo-em-familia
+.RB [ \-\-demo ]
+.SH DESCRIÇÃO
+Abre o painel gráfico do Tempo em Família, onde o responsável define os dias e horários
+permitidos, o limite diário de tempo de tela, o bloqueio e o limite de tempo de aplicativos,
+e acompanha os relatórios de uso por hora, dia, semana, mês e aplicativo.
+.PP
+Somente membros do grupo
+.B tempofamilia-admin
+podem alterar as regras. Outras contas podem pedir acesso pelo botão
+.I Tornar-me administrador
+(exige a senha de administrador).
+.SH OPÇÕES
+.TP
+.B \-\-demo
+Abre o painel com dados simulados, sem ler nem alterar a configuração do sistema.
+.SH ARQUIVOS
+.TP
+.I /etc/tempo-em-familia/config.json
+Regras de cada conta supervisionada.
+.TP
+.I /var/lib/tempo-em-familia/usage.db
+Histórico de uso.
+.SH VEJA TAMBÉM
+.BR tempo-em-familia-daemon (8),
+.BR tempo-em-familia-status (1)
